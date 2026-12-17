@@ -56,6 +56,7 @@ Notes and limits:
 - Keep `JWT_SECRET` and `TOTP_ENCRYPTION_KEY` unchanged. A new `TOTP_ENCRYPTION_KEY` makes saved 2FA and payment secrets unreadable.
 - About 45 MB of RAM for Sub2API, 15 MB for Redis and 100-170 MB for Postgres at idle.
 - Each template update pins a newer Sub2API release. Back up Postgres (Railway backups) before updating.
+- Updating to 0.2.29 from 0.2.26 or older changes prices and behaviour: Gemini 4 Argon and Carbon move to full price (input $4/M, output $20/M); Chat Completions requests to Claude API-key accounts use prompt caching by default, so usage shows cache write and read tokens; an OpenAI connection reset before the first token is retried once on the same account, which the upstream may bill twice; an invalid or taken custom API key now fails with `400 API_KEY_UNAVAILABLE`; and an OpenAI WebSocket turn with an unknown `previous_response_id` gets an error instead of silently losing its history.
 
 ## Why Deploy Sub2API on Railway?
 
